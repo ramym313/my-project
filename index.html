@@ -1,209 +1,1032 @@
-<!doctype html> <html lang="ar" 
-dir="rtl"> <head>
-  <meta charset="utf-8" /> <meta 
-  name="viewport" 
-  content="width=device-width,initial-scale=1" 
-  /> <title>Bosiri</title> 
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bosiri</title>
   <style>
     :root{
-      --bg:#07070a; 
-      --card:#0f0f16; 
-      --muted:#a7a7b8; 
-      --text:#f2f2ff; 
-      --border:rgba(255,255,255,.10); 
-      --accent:#b08cff; /* purple 
-      */ --accent2:#f2c46d; /* 
-      gold */ --shadow: 0 20px 
-      60px rgba(0,0,0,.55); 
-      --radius:16px; 
+      --bg:#07070a;
+      --card:#0f0f16;
+      --muted:#a7a7b8;
+      --text:#f2f2ff;
+      --border:rgba(255,255,255,.10);
+      --accent:#b08cff;    /* purple */
+      --accent2:#f2c46d;   /* gold */
+      --shadow: 0 20px 60px rgba(0,0,0,.55);
+      --radius:16px;
       --radius2:22px;
     }
-    *{box-sizing:border-box} 
+    *{box-sizing:border-box}
     body{
-      margin:0; font-family: 
-      ui-sans-serif, system-ui, 
-      -apple-system, Segoe UI, 
-      Roboto, Helvetica, Arial, 
-      "Apple Color Emoji","Segoe 
-      UI Emoji"; background:
-        radial-gradient(1200px 
-        500px at 20% -10%, 
-        rgba(176,140,255,.18), 
-        transparent 55%), 
-        radial-gradient(900px 
-        450px at 90% 0%, 
-        rgba(242,196,109,.12), 
-        transparent 55%), 
-        radial-gradient(800px 
-        420px at 50% 120%, 
-        rgba(176,140,255,.10), 
-        transparent 60%), 
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 500px at 20% -10%, rgba(176,140,255,.18), transparent 55%),
+        radial-gradient(900px 450px at 90% 0%, rgba(242,196,109,.12), transparent 55%),
+        radial-gradient(800px 420px at 50% 120%, rgba(176,140,255,.10), transparent 60%),
         var(--bg);
-      color:var(--text); 
+      color:var(--text);
       overflow-x:hidden;
     }
-    a{color:inherit;text-decoration:none} 
-    .container{max-width:1120px;margin:0 
-    auto;padding:0 18px} .nav{
-      position:sticky;top:0;z-index:50; 
-      backdrop-filter: 
-      blur(12px); background: 
-      rgba(7,7,10,.60); 
-      border-bottom:1px solid 
-      rgba(255,255,255,.06);
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1120px;margin:0 auto;padding:0 18px}
+    .nav{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter: blur(12px);
+      background: rgba(7,7,10,.60);
+      border-bottom:1px solid rgba(255,255,255,.06);
     }
-    .nav-inner{ 
-      display:flex;align-items:center;justify-content:space-between; 
-      padding:14px 0; gap:14px;
+    .nav-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
     }
-    .brand{ 
+    .brand{
       display:flex;align-items:center;gap:12px;min-width:220px;
     }
-    .brand 
-    svg{width:44px;height:44px;filter: 
-    drop-shadow(0 8px 18px 
-    rgba(176,140,255,.25))} 
+    .brand svg{width:44px;height:44px;filter: drop-shadow(0 8px 18px rgba(176,140,255,.25))}
     .brand .name{
       display:flex;flex-direction:column;line-height:1.05;
     }
-    .brand .name b{ 
+    .brand .name b{
       font-size:16px;letter-spacing:.2px
     }
-    .brand .name span{ 
+    .brand .name span{
       font-size:12px;color:var(--muted)
     }
-    .nav-links{ 
-      display:flex;align-items:center;gap:14px; 
-      color:var(--muted); 
+    .nav-links{
+      display:flex;align-items:center;gap:14px;
+      color:var(--muted);
       font-size:13px;
     }
-    .nav-links a{ padding:10px 
-      10px;border-radius:12px; 
-      transition: .2s ease; 
-      border:1px solid 
-      transparent;
+    .nav-links a{
+      padding:10px 10px;border-radius:12px;
+      transition: .2s ease;
+      border:1px solid transparent;
     }
-    .nav-links a:hover{ 
-      color:var(--text); 
-      border-color: 
-      rgba(255,255,255,.10); 
-      background: 
-      rgba(255,255,255,.04);
+    .nav-links a:hover{
+      color:var(--text);
+      border-color: rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
     }
-    .nav-cta{display:flex;align-items:center;gap:10px} 
+    .nav-cta{display:flex;align-items:center;gap:10px}
     .btn{
-      display:inline-flex;align-items:center;justify-content:center; 
-      gap:10px; padding:12px 
-      14px; border-radius:14px; 
-      border:1px solid 
-      rgba(255,255,255,.12); 
-      background: 
-      rgba(255,255,255,.03); 
-      color:var(--text); 
-      font-weight:650; 
-      font-size:13px; box-shadow: 
-      0 10px 28px 
-      rgba(0,0,0,.25); 
-      transition:.2s ease; 
-      cursor:pointer; 
+      display:inline-flex;align-items:center;justify-content:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      font-weight:650;
+      font-size:13px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.25);
+      transition:.2s ease;
+      cursor:pointer;
       user-select:none;
     }
-    .btn:hover{transform: 
-    translateY(-1px); 
-    border-color: 
-    rgba(255,255,255,.18); 
-    background: 
-    rgba(255,255,255,.06)} 
+    .btn:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.06)}
     .btn-primary{
-      background: 
-      linear-gradient(135deg, 
-      rgba(176,140,255,.35), 
-      rgba(242,196,109,.22)); 
-      border-color: 
-      rgba(176,140,255,.35);
+      background: linear-gradient(135deg, rgba(176,140,255,.35), rgba(242,196,109,.22));
+      border-color: rgba(176,140,255,.35);
     }
-    .hero{ padding:56px 0 26px; 
+    .hero{
+      padding:56px 0 26px;
       position:relative;
     }
-    .hero-grid{ display:grid; 
-      grid-template-columns: 
-      1.1fr .9fr; gap:26px; 
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:26px;
       align-items:center;
     }
-    .kicker{ 
-      display:inline-flex;align-items:center;gap:10px; 
-      padding:10px 12px; 
-      border:1px solid 
-      rgba(255,255,255,.10); 
-      background: 
-      rgba(255,255,255,.03); 
-      border-radius:999px; 
-      color:var(--muted); 
-      font-size:13px; 
+    .kicker{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      border-radius:999px;
+      color:var(--muted);
+      font-size:13px;
       margin-bottom:14px;
     }
-    .pulse{ 
-      width:8px;height:8px;border-radius:50%; 
-      background: var(--accent2); 
-      box-shadow: 0 0 0 0 
-      rgba(242,196,109,.35); 
-      animation: pulse 2.2s 
-      infinite;
+    .pulse{
+      width:8px;height:8px;border-radius:50%;
+      background: var(--accent2);
+      box-shadow: 0 0 0 0 rgba(242,196,109,.35);
+      animation: pulse 2.2s infinite;
     }
-    @keyframes pulse{ 
-      0%{box-shadow: 0 0 0 0 
-      rgba(242,196,109,.35)} 
-      70%{box-shadow: 0 0 0 14px 
-      rgba(242,196,109,0)} 
-      100%{box-shadow: 0 0 0 0 
-      rgba(242,196,109,0)}
+    @keyframes pulse{
+      0%{box-shadow: 0 0 0 0 rgba(242,196,109,.35)}
+      70%{box-shadow: 0 0 0 14px rgba(242,196,109,0)}
+      100%{box-shadow: 0 0 0 0 rgba(242,196,109,0)}
     }
-    h1{ margin:0 0 10px; 
-      font-size:44px; 
-      line-height:1.05; 
+    h1{
+      margin:0 0 10px;
+      font-size:44px;
+      line-height:1.05;
       letter-spacing:-.6px;
     }
-    .grad-text{ background: 
-      linear-gradient(135deg, 
-      #ffffff 0%, 
-      rgba(176,140,255,.95) 35%, 
-      rgba(242,196,109,.88) 
-      100%); 
+    .grad-text{
+      background: linear-gradient(135deg, #ffffff 0%, rgba(176,140,255,.95) 35%, rgba(242,196,109,.88) 100%);
       -webkit-background-clip:text;background-clip:text;color:transparent;
     }
-    .lead{ color:var(--muted); 
-      font-size:16px; 
-      line-height:1.8; margin:0 0 
-      18px; max-width:560px;
+    .lead{
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.8;
+      margin:0 0 18px;
+      max-width:560px;
     }
-    .hero-actions{ 
-      display:flex;gap:12px;flex-wrap:wrap; 
+    .hero-actions{
+      display:flex;gap:12px;flex-wrap:wrap;
       margin-top:16px;
     }
-    .hero-card{ border-radius: 
-      var(--radius2); border:1px 
-      solid 
-      rgba(255,255,255,.10); 
+    .hero-card{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.10);
       background:
-        linear-gradient(180deg, 
-        rgba(255,255,255,.05), 
-        rgba(255,255,255,.02));
-      box-shadow: var(--shadow); 
-      overflow:hidden; 
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      overflow:hidden;
       position:relative;
     }
-    .hero-card:before{ 
-      content:""; 
-      position:absolute;inset:-2px; 
+    .hero-card:before{
+      content:"";
+      position:absolute;inset:-2px;
       background:
-        radial-gradient(500px 
-        240px at 80% 0%, 
-        rgba(176,140,255,.25), 
-        transparent 55%), 
-        radial-gradient(420px 
-        240px at 0% 100%, 
-        rgba(242,196,109,.14), 
-        transparent 55%);
+        radial-gradient(500px 240px at 80% 0%, rgba(176,140,255,.25), transparent 55%),
+        radial-gradient(420px 240px at 0% 100%, rgba(242,196,109,.14), transparent 55%);
       pointer-events:none;
     }
-    .hero-card-inner{p
+    .hero-card-inner{position:relative;padding:18px}
+    .preview-top{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:12px;
+      padding:10px 10px 14px;
+      border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .dots{display:flex;gap:8px}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.10)}
+    .dot:nth-child(1){background: rgba(242,196,109,.42)}
+    .dot:nth-child(2){background: rgba(176,140,255,.42)}
+    .dot:nth-child(3){background: rgba(255,255,255,.18)}
+    .preview-title{
+      color:var(--muted);font-size:12px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .iframe-wrap{
+      margin-top:14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      overflow:hidden;
+      background:#06060a;
+    }
+    iframe{
+      width:100%;
+      height:340px;
+      border:0;
+      display:block;
+      background:#06060a;
+    }
+    .section{padding:28px 0}
+    .section-title{
+      display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+      margin-bottom:16px;
+    }
+    .section-title h2{
+      margin:0;font-size:20px;letter-spacing:-.2px
+    }
+    .section-title p{
+      margin:0;color:var(--muted);font-size:13px;line-height:1.6
+    }
+    .grid-3{display:grid;grid-template-columns: repeat(3, 1fr); gap:14px}
+    .grid-4{display:grid;grid-template-columns: repeat(4, 1fr); gap:14px}
+    .card{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:after{
+      content:"";
+      position:absolute;inset:auto -20% -40% -20%;
+      height:120px;
+      background: radial-gradient(closest-side, rgba(176,140,255,.22), transparent 70%);
+      transform: rotate(-8deg);
+      pointer-events:none;
+    }
+    .icon{
+      width:40px;height:40px;border-radius:14px;
+      display:grid;place-items:center;
+      background: rgba(176,140,255,.14);
+      border:1px solid rgba(176,140,255,.22);
+      margin-bottom:10px;
+    }
+    .card b{font-size:14px}
+    .card span{display:block;margin-top:8px;color:var(--muted);font-size:13px;line-height:1.7}
+    .catalog-toolbar{
+      display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+      margin-bottom:12px;
+    }
+    .search{
+      flex:1;
+      min-width:240px;
+      display:flex;gap:10px;align-items:center;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+    .search input{
+      width:100%;
+      background:transparent;border:0;outline:none;color:var(--text);
+      font-size:14px;
+    }
+    .pill-row{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{
+      padding:10px 12px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:13px;
+      cursor:pointer;
+      user-select:none;
+      transition:.2s ease;
+    }
+    .pill[aria-pressed="true"]{
+      background: rgba(176,140,255,.14);
+      border-color: rgba(176,140,255,.28);
+      color:var(--text);
+    }
+    .products{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .product{
+      padding:14px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      overflow:hidden;
+    }
+    .product .thumb{
+      height:160px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:
+        linear-gradient(135deg, rgba(176,140,255,.18), rgba(242,196,109,.10)),
+        rgba(0,0,0,.25);
+      position:relative;
+      overflow:hidden;
+    }
+    .thumb:before{
+      content:"";
+      position:absolute;inset:-80px;
+      background:
+        radial-gradient(closest-side, rgba(255,255,255,.18), transparent 60%),
+        radial-gradient(closest-side, rgba(176,140,255,.20), transparent 60%);
+      transform: translate(10px, 20px);
+      opacity:.7;
+    }
+    .product .meta{margin-top:12px}
+    .product h3{margin:0;font-size:15px;letter-spacing:-.2px}
+    .product .desc{color:var(--muted);font-size:13px;line-height:1.7;margin:8px 0 12px}
+    .price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+    .price{
+      font-weight:800;
+      font-size:16px;
+      letter-spacing:-.2px;
+    }
+    .tag{
+      font-size:12px;color:var(--muted);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      padding:7px 10px;border-radius:999px;
+      white-space:nowrap;
+    }
+    .product .actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn-sm{padding:10px 12px;border-radius:12px;font-size:13px}
+    .muted{color:var(--muted)}
+    .footer{
+      padding:28px 0 40px;
+      color:var(--muted);
+      font-size:13px;
+      border-top:1px solid rgba(255,255,255,.06);
+      margin-top:20px;
+    }
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr;gap:18px}
+      h1{font-size:36px}
+      .grid-3{grid-template-columns:1fr}
+      .grid-4{grid-template-columns:1fr 1fr}
+      .products{grid-template-columns:1fr}
+      iframe{height:280px}
+      .brand{min-width:auto}
+      .nav-links{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand" aria-label="Bosiri brand">
+          <!-- الشعار (تصميم مستوحى من أسلوب “مثل كالي” بدون إشارة لعناصر خارجية) -->
+          <svg viewBox="0 0 64 64" role="img" aria-label="Bosiri logo">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#e9d59a"/>
+                <stop offset=".45" stop-color="#b08cff"/>
+                <stop offset="1" stop-color="#f2c46d"/>
+              </linearGradient>
+              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="2.8" result="b"/>
+                <feMerge>
+                  <feMergeNode in="b"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- شكل تنين/وشم هندسي مطابق لروح “مثل كالي”: حواف حادة + زخرفة arcane -->
+            <g filter="url(#glow)" transform="translate(2,2)">
+              <path d="M30 6
+                       C18 10, 12 22, 14 32
+                       C16 44, 25 54, 38 54
+                       C49 54, 56 45, 55 35
+                       C54 25, 46 17, 36 16
+                       C34 12, 34 9, 30 6 Z"
+                    fill="rgba(176,140,255,.10)" stroke="url(#g)" stroke-width="2.2" />
+
+              <path d="M27 14
+                       C22 18, 19 24, 20 31
+                       C22 41, 30 48, 40 47
+                       C48 46, 52 40, 51 33
+                       C50 25, 43 19, 35 19
+                       C35 17, 33 15, 27 14 Z"
+                    fill="rgba(242,196,109,.10)" stroke="rgba(255,255,255,.14)" stroke-width="1.4"/>
+
+              <!-- تفاصيل “أنيقة/هيبة” -->
+              <path d="M34 22
+                       L39 26
+                       L43 22
+                       L46 27
+                       L42 31
+                       L47 35
+                       L42 39
+                       L39 34
+                       L34 38
+                       L31 33
+                       L36 31
+                       L31 27 Z"
+                    fill="rgba(242,196,109,.22)" stroke="url(#g)" stroke-width="1.2" />
+
+              <!-- أقواس arcane -->
+              <path d="M17 34
+                       C20 24, 30 16, 40 16"
+                    fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M18 40
+                       C22 32, 30 26, 40 26"
+                    fill="none" stroke="rgba(176,140,255,.22)" stroke-width="1.4" stroke-linecap="round"/>
+
+              <!-- فم/علامة داخلية رمزية -->
+              <path d="M28 37
+                       C31 41, 36 41, 39 37"
+                    fill="none" stroke="rgba(233,213,154,.55)" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+
+            <!-- أطراف/زخارف -->
+            <path d="M10 26 C7 30,7 35,10 39" fill="none" stroke="rgba(242,196,109,.55)" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M54 26 C57 30,57 35,54 39" fill="none" stroke="rgba(176,140,255,.55)" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+
+          <div class="name">
+            <b>Bosiri</b>
+            <span>Full Websites Marketplace</span>
+          </div>
+        </div>
+
+        <nav class="nav-links" aria-label="navigation">
+          <a href="#catalog">المعرض</a>
+          <a href="#how">كيف يعمل</a>
+          <a href="#faq">الأسئلة</a>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn btn-sm" href="#login">دخول</a>
+          <a class="btn btn-primary btn-sm" href="#seller">أصبح بائع</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker"><span class="pulse"></span>معاينة مباشرة قبل الشراء</div>
+            <h1><span class="grad-text">Bosiri</span> مواقع جاهزة… وتخصيص بدون تعقيد.</h1>
+            <p class="lead">
+              اكتشف مواقع ويب كاملة مبنية باحتراف، جرّبها Live، ثم احصل على ملفات قابلة للتخصيص لتظهر هوية مشروعك من اليوم الأول.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#catalog">تصفح المواقع</a>
+              <a class="btn" href="#preview">جرّب المعاينة</a>
+            </div>
+          </div>
+
+          <div class="hero-card" id="preview">
+            <div class="hero-card-inner">
+              <div class="preview-top">
+                <div class="dots" aria-hidden="true">
+                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+                <div class="preview-title">Live Demo Preview</div>
+              </div>
+
+              <div class="iframe-wrap">
+                <iframe
+                  title="Live demo"
+                  src="about:blank"
+                  sandbox="allow-forms allow-modals allow-popups allow-scripts allow-same-origin allow-downloads"
+                ></iframe>
+              </div>
+
+              <div style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap">
+                <div class="muted" style="font-size:13px">
+                  Demo فعال داخل إطار معزول.
+                </div>
+                <button class="btn btn-sm" id="loadDemoBtn" type="button">تفعيل Demo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-title">
+          <h2>كيف تعمل Bosiri؟</h2>
+          <p>تجربة شراء واضحة: شاهد → اختر → ادفع → استلم ملفات قابلة للتخصيص.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7h16M7 4v6M17 4v6M6 10v10h12V10" stroke="rgba(233,213,154,.95)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <b>اختر المنتج</b>
+            <span>تصفح مواقع ويب كاملة مع معاينة مباشرة ومعلومات واضحة.</span>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true" style="background: rgba(242,196,109,.12); border-color: rgba(242,196,109,.22)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" stroke="rgba(176,140,255,.95)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="rgba(176,140,255,.95)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <b>جرّب Live</b>
+            <span>شغّل المعاينة داخل الصفحة قبل اتخاذ قرار الشراء.</span>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true" style="background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M7 10V6a5 5 0 0 1 10 0v4" stroke="rgba(242,196,109,.95)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M6 10h12v10H6V10Z" stroke="rgba(242,196,109,.95)" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <b>ادفع واستلم</b>
+            <span>بعد الدفع تُسلَّم الملفات مع إعدادات تخصيص واضحة.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-title">
+          <h2>المعرض</h2>
+          <p>بطاقات جاهزة مع زر Live Demo وشراء فوري (واجهة فقط في هذه الصفحة).</p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="search" role="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+              <path d="M21 21l-4.35-4.35" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input id="searchInput" placeholder="ابحث باسم المنتج..." />
+          </div>
+
+          <div class="pill-row" aria-label="filters">
+            <div class="pill" data-cat="all" aria-pressed="true">الكل</div>
+            <div class="pill" data-cat="landing" aria-pressed="false">Landing</div>
+            <div class="pill" data-cat="business" aria-pressed="false">Business</div>
+            <div class="pill" data-cat="portfolio" aria-pressed="false">Portfolio</div>
+          </div>
+        </div>
+
+        <div class="products" id="products">
+          <article class="product" data-cat="landing">
+            <div class="thumb"></div>
+            <div class="meta">
+              <h3>Obsidian Landing</h3>
+              <div class="desc">Landing فخم مع معاينة فورية وTheme settings.</div>
+              <div class="price-row">
+                <div class="price">49$</div>
+                <div class="tag">Theme Customization</div>
+              </div>
+              <div class="actions">
+                <button class="btn btn-sm" type="button" data-demo="1">Live Demo</button>
+                <button class="btn btn-primary btn-sm" type="button">Buy Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-cat="business">
+            <div class="thumb" style="background: linear-gradient(135deg, rgba(242,196,109,.18), rgba(176,140,255,.10)), rgba(0,0,0,.25)"></div>
+            <div class="meta">
+              <h3>Crimson Business</h3>
+              <div class="desc">موقع شركة كامل بتصميم حديث وSections قابلة للتبديل.</div>
+              <div class="price-row">
+                <div class="price">79$</div>
+                <div class="tag">Full Website</div>
+              </div>
+              <div class="actions">
+                <button class="btn btn-sm" type="button" data-demo="2">Live Demo</button>
+                <button class="btn btn-primary btn-sm" type="button">Buy Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-cat="portfolio">
+            <div class="thumb" style="background: linear-gradient(135deg, rgba(176,140,255,.20), rgba(255,255,255,.10)), rgba(0,0,0,.25)"></div>
+            <div class="meta">
+              <h3>Violet Portfolio</h3>
+              <div class="desc">Portfolio قوي مع صفحات إضافية + قابلية تخصيص الألوان.</div>
+              <div class="price-row">
+                <div class="price">59$</div>
+                <div class="tag">Responsive</div>
+              </div>
+              <div class="actions">
+                <button class="btn btn-sm" type="button" data-demo="3">Live Demo</button>
+                <button class="btn btn-primary btn-sm" type="button">Buy Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-cat="landing">
+            <div class="thumb" style="background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(242,196,109,.10)), rgba(0,0,0,.25)"></div>
+            <div class="meta">
+              <h3>Aether Sales Page</h3>
+              <div class="desc">صفحة مبيعات مع أقسام CTA وHero جاهز.</div>
+              <div class="price-row">
+                <div class="price">39$</div>
+                <div class="tag">Fast Setup</div>
+              </div>
+              <div class="actions">
+                <button class="btn btn-sm" type="button" data-demo="4">Live Demo</button>
+                <button class="btn btn-primary btn-sm" type="button">Buy Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-cat="business">
+            <div class="thumb" style="background: linear-gradient(135deg, rgba(176,140,255,.20), rgba(242,196,109,.12)), rgba(0,0,0,.25)"></div>
+            <div class="meta">
+              <h3>Arcane Agency Site</h3>
+              <div class="desc">موقع وكالة كامل بصفحة خدمات + FAQ قابل للتخصيص.</div>
+              <div class="price-row">
+                <div class="price">99$</div>
+                <div class="tag">Multi Sections</div>
+              </div>
+              <div class="actions">
+                <button class="btn btn-sm" type="button" data-demo="5">Live Demo</button>
+                <button class="btn btn-primary btn-sm" type="button">Buy Now</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-cat="portfolio">
+            <div class="thumb" style="background: linear-gradient(135deg, rgba(242,196,109,.14), rgba(176,140,255,.08)), rgba(0,0,0,.25)"></div>
+            <div class="meta">
+              <h3>Dark Muse Portfolio</h3>
+              <div class="desc">Portfolio مظلم مع استعراض مشاريع + نمط خطوط فاخر.</div>
+              <div class="price-row">
+                <div class="price">69$</div>
+                <div class="tag">Design System</div>
+              </div>
+              <div class="actions">
+                <button class="btn btn-sm" type="button" data-demo="6">Live Demo</button>
+                <button class="btn btn-primary btn-sm" type="button">Buy Now</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="seller">
+      <div class="container">
+        <div class="section-title">
+          <h2>لوحة البائع (واجهة)</h2>
+          <p>هذا قسم بصري لصفحة بائع. اربطه لاحقًا مع لوحة حقيقية وربط الدفع وتنزيل الملفات.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <div class="icon" aria-hidden="true"><span style="font-weight:900;font-size:14">+</span></div>
+            <b>إضافة منتج</b>
+            <span>رفع Live Demo + وصف + صور + إعدادات تخصيص.</span>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true" style="background: rgba(242,196,109,.12); border-color: rgba(242,196,109,.22)"><span style="font-weight:900;font-size:14">%</span></div>
+            <b>تسعير</b>
+            <span>سعر + ترخيص + خيارات تحديثات.</span>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true"><span style="font-weight:900;font-size:14">▦</span></div>
+            <b>إدارة المبيعات</b>
+            <span>طلبات + إيرادات + تصدير.</span>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true" style="background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14)"><span style="font-weight:900;font-size:14">↻</span></div>
+            <b>تحديثات</b>
+            <span>Versions + استبدال الديمو.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-title">
+          <h2>أسئلة شائعة</h2>
+          <p>تجربة شراء واضحة + معاينة مباشرة + ملفات قابلة للتخصيص.</p>
+        </div>
+
+        <div class="grid-3">
+          <details class="card" open>
+            <summary style="cursor:pointer;font-weight:800;list-style:none">
+              <span>هل Live Demo حقيقي؟</span>
+            </summary>
+            <span>نعم، يتم تشغيل معاينة مباشرة داخل الإطار.</span>
+          </details>
+
+          <details class="card">
+            <summary style="cursor:pointer;font-weight:800;list-style:none">
+              <span>ماذا أستلم بعد الشراء؟</span>
+            </summary>
+            <span>ملفات الموقع كاملة + إعدادات تخصيص حسب المنتج.</span>
+          </details>
+
+          <details class="card">
+            <summary style="cursor:pointer;font-weight:800;list-style:none">
+              <span>هل يمكن تخصيص القالب؟</span>
+            </summary>
+            <span>نعم عبر Theme settings وContent placeholders حسب المنتج.</span>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="footer" id="login">
+      <div class="container">
+        <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+          <div style="display:flex;gap:10px;align-items:center">
+            <div style="width:10px;height:10px;border-radius:50%;background:var(--accent2)"></div>
+            <span>© <span id="y"></span> Bosiri</span>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a class="muted" href="#catalog">المعرض</a>
+            <a class="muted" href="#how">كيف يعمل</a>
+            <a class="muted" href="#faq">الأسئلة</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const year = document.getElementById('y');
+    year.textContent = new Date().getFullYear();
+
+    const iframe = document.querySelector('iframe');
+    const loadDemoBtn = document.getElementById('loadDemoBtn');
+
+    const demos = {
+      1: `
+        <!doctype html><html lang="ar" dir="rtl"><head>
+        <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Demo 1</title>
+        <style>
+          body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;background:#07070a;color:#f2f2ff}
+          .wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
+          .panel{width:min(900px,100%);border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);border-radius:18px;overflow:hidden}
+          .hero{padding:26px;background:linear-gradient(135deg, rgba(176,140,255,.22), rgba(242,196,109,.10))}
+          .hero h1{margin:0 0 10px;font-size:26px;letter-spacing:-.3px}
+          .hero p{margin:0;color:rgba(242,242,255,.75);line-height:1.8}
+          .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px}
+          .box{border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.20);border-radius:14px;padding:14px}
+          .box b{display:block;margin-bottom:8px}
+          .cta{padding:18px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start}
+          .btn{padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f2f2ff;font-weight:700}
+          .btn.primary{background:linear-gradient(135deg, rgba(176,140,255,.40), rgba(242,196,109,.20));border-color:rgba(176,140,255,.40)}
+          @media (max-width:720px){.grid{grid-template-columns:1fr}}
+        </style></head>
+        <body><div class="wrap"><div class="panel">
+          <div class="hero">
+            <h1>Obsidian Landing</h1>
+            <p>Live Demo داخل Bosiri — تصميم جاهز مع Theme settings وCTA.</p>
+          </div>
+          <div class="grid">
+            <div class="box"><b>قسم ميزات</b><div class="muted" style="color:rgba(242,242,255,.75);line-height:1.7">قابل للتعديل بالكامل</div></div>
+            <div class="box"><b>قسم شهادات</b><div class="muted" style="color:rgba(242,242,255,.75);line-height:1.7">ستايل فاخر</div></div>
+          </div>
+          <div class="cta">
+            <div class="btn primary">ابدأ الآن</div>
+            <div class="btn">جرّب المعاينة</div>
+          </div>
+        </div></div></body></html>
+      `,
+      2: `
+        <!doctype html><html lang="ar" dir="rtl"><head>
+        <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Demo 2</title>
+        <style>
+          body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;background:#07070a;color:#f2f2ff}
+          header{position:sticky;top:0;background:rgba(7,7,10,.75);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+          .bar{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 18px;max-width:1050px;margin:0 auto}
+          .brand{display:flex;gap:10px;align-items:center}
+          .logo{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg, rgba(176,140,255,.35), rgba(242,196,109,.18));border:1px solid rgba(255,255,255,.14)}
+          .nav{display:flex;gap:12px;color:rgba(242,242,255,.72);font-size:13px}
+          .nav a{color:inherit;text-decoration:none;padding:8px 10px;border-radius:12px}
+          .nav a:hover{background:rgba(255,255,255,.05)}
+          .hero{max-width:1050px;margin:0 auto;padding:26px 18px;display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}
+          .hero h1{margin:0 0 10px;font-size:28px;letter-spacing:-.4px}
+          .hero p{margin:0;color:rgba(242,242,255,.75);line-height:1.8}
+          .cards{display:grid;gap:12px}
+          .c{border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);border-radius:16px;padding:14px}
+          .c b{display:block;margin-bottom:8px}
+          .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+          .btn{padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f2f2ff;font-weight:800;cursor:pointer}
+          .btn.primary{background:linear-gradient(135deg, rgba(176,140,255,.40), rgba(242,196,109,.20));border-color:rgba(176,140,255,.40)}
+          footer{max-width:1050px;margin:0 auto;padding:26px 18px;color:rgba(242,242,255,.65);border-top:1px solid rgba(255,255,255,.08)}
+          @media (max-width:860px){.hero{grid-template-columns:1fr}}
+        </style></head>
+        <body>
+          <header><div class="bar">
+            <div class="brand"><div class="logo"></div><div style="font-weight:900">Crimson Business</div></div>
+            <div class="nav"><a href="#">Home</a><a href="#">Services</a><a href="#">Contact</a></div>
+          </div></header>
+          <main class="hero">
+            <div>
+              <h1>موقع شركة كامل جاهز للعمل</h1>
+              <p>Theme + Sections + صفحات أساسية. هذا مجرد Demo داخل الإطار.</p>
+              <div class="cta">
+                <button class="btn primary" type="button">طلب عرض سعر</button>
+                <button class="btn" type="button">تصفح الخدمات</button>
+              </div>
+            </div>
+            <div class="cards">
+              <div class="c"><b>Services</b><div style="color:rgba(242,242,255,.75);line-height:1.7">Design • Development • Branding</div></div>
+              <div class="c"><b>FAQ</b><div style="color:rgba(242,242,255,.75);line-height:1.7">أسئلة سريعة وجاهزة</div></div>
+            </div>
+          </main>
+          <footer>© Demo — قابل للتخصيص</footer>
+        </body></html>
+      `,
+      3: `
+        <!doctype html><html lang="ar" dir="rtl"><head>
+        <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Demo 3</title>
+        <style>
+          body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;background:#07070a;color:#f2f2ff}
+          .wrap{max-width:1050px;margin:0 auto;padding:22px 18px}
+          .top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+          .avatar{width:62px;height:62px;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(135deg, rgba(176,140,255,.35), rgba(242,196,109,.18))}
+          h1{margin:0;font-size:30px;letter-spacing:-.5px}
+          .sub{color:rgba(242,242,255,.75);line-height:1.8;margin-top:8px;max-width:620px}
+          .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+          .p{border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);border-radius:16px;overflow:hidden}
+          .img{height:110px;background:linear-gradient(135deg, rgba(176,140,255,.22), rgba(242,196,109,.12))}
+          .p .b{padding:12px}
+          .p b{display:block;margin-bottom:6px}
+          .p span{color:rgba(242,242,255,.75);font-size:13px;line-height:1.7}
+          .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+          .btn{padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f2f2ff;font-weight:900}
+          .btn.primary{background:linear-gradient(135deg, rgba(176,140,255,.40), rgba(242,196,109,.20));border-color:rgba(176,140,255,.40)}
+          @media (max-width:900px){.grid{grid-template-columns:1fr}}
+        </style></head>
+        <body>
+          <div class="wrap">
+            <div class="top">
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <div class="avatar"></div>
+                <div>
+                  <h1>Violet Portfolio</h1>
+                  <div class="sub">مشاريع مختارة بنمط مظلم فاخر + قابلية تخصيص الألوان والخطوط.</div>
+                  <div class="cta">
+                    <button class="btn primary" type="button">اعرض مشروع</button>
+                    <button class="btn" type="button">تواصل</button>
+                  </div>
+                </div>
+              </div>
+              <div style="color:rgba(242,242,255,.7);font-size:13px;margin-top:8px">Demo داخل iframe</div>
+            </div>
+
+            <div class="grid">
+              <div class="p"><div class="img"></div><div class="b"><b>Project One</b><span>Design + Landing</span></div></div>
+              <div class="p"><div class="img" style="background:linear-gradient(135deg, rgba(242,196,109,.18), rgba(176,140,255,.10))"></div><div class="b"><b>Project Two</b><span>Agency Site</span></div></div>
+              <div class="p"><div class="img" style="background:linear-gradient(135deg, rgba(255,255,255,.10), rgba(176,140,255,.12))"></div><div class="b"><b>Project Three</b><span>Dashboard UI</span></div></div>
+            </div>
+          </div>
+        </body></html>
+      `,
+      4: `
+        <!doctype html><html lang="ar" dir="rtl"><head>
+        <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Demo 4</title>
+        <style>
+          body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;background:#07070a;color:#f2f2ff}
+          .wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+          .card{width:min(980px,100%);border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);border-radius:20px;overflow:hidden}
+          .hero{padding:26px;background:linear-gradient(135deg, rgba(242,196,109,.18), rgba(176,140,255,.14))}
+          h1{margin:0;font-size:32px;letter-spacing:-.6px}
+          .lead{color:rgba(242,242,255,.75);line-height:1.8;margin:10px 0 0}
+          .rows{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;padding:18px}
+          .item{border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.20);border-radius:16px;padding:14px}
+          .item b{display:block;margin-bottom:6px}
+          .item span{color:rgba(242,242,255,.75);font-size:13px;line-height:1.7}
+          .btn{padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f2f2ff;font-weight:900;cursor:pointer}
+          .btn.primary{background:linear-gradient(135deg, rgba(176,140,255,.40), rgba(242,196,109,.20));border-color:rgba(176,140,255,.40)}
+          .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+          @media (max-width:900px){.rows{grid-template-columns:1fr}}
+        </style></head>
+        <body>
+          <div class="wrap">
+            <div class="card">
+              <div class="hero">
+                <h1>Aether Sales Page</h1>
+                <div class="lead">صفحة مبيعات جاهزة — CTA قوي وتصميم مظلم فاخر.</div>
+                <div class="cta">
+                  <button class="btn primary" type="button">ابدأ الآن</button>
+                  <button class="btn" type="button">اطّلع على التفاصيل</button>
+                </div>
+              </div>
+              <div class="rows">
+                <div class="item">
+                  <b>قيمة المنتج</b>
+                  <span>Theme settings + أقسام جاهزة + محتوى قابل للتعديل.</span>
+                </div>
+                <div class="item">
+                  <b>ما الذي تحصل عليه؟</b>
+                  <span>ملفات الموقع كاملة + إرشادات لتفعيل التخصيص.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </body></html>
+      `,
+      5: `
+        <!doctype html><html lang="ar" dir="rtl"><head>
+        <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Demo 5</title>
+        <style>
+          body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;background:#07070a;color:#f2f2ff}
+          .wrap{max-width:1100px;margin:0 auto;padding:18px}
+          .hero{border:1px solid rgba(255,255,255,.10);background:linear-gradient(135deg, rgba(176,140,255,.22), rgba(242,196,109,.10));border-radius:20px;padding:20px}
+          .top{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+          h1{margin:0;font-size:30px;letter-spacing:-.5px}
+          p{margin:10px 0 0;color:rgba(242,242,255,.75);line-height:1.8}
+          .grid{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+          .box{border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);border-radius:16px;padding:14px}
+          .box b{display:block;margin-bottom:6px}
+          .box span{color:rgba(242,242,255,.75);font-size:13px;line-height:1.7}
+          .btn{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f2f2ff;font-weight:900;cursor:pointer}
+          .btn.primary{background:linear-gradient(135deg, rgba(176,140,255,.40), rgba(242,196,109,.20));border-color:rgba(176,140,255,.40)}
+          @media (max-width:900px){.grid{grid-template-columns:1fr}}
+        </style></head>
+        <body>
+          <div class="wrap">
+            <div class="hero">
+              <div class="top">
+                <div>
+                  <h1>Arcane Agency Site</h1>
+                  <p>واجهة وكالة كاملة — Services + FAQ + Contact (Demo داخل Bosiri).</p>
+                </div>
+                <div style="color:rgba(242,242,255,.7);font-size:13px;margin-top:6px">Demo</div>
+              </div>
+
+              <div class="grid">
+                <div class="box"><b>Design</b><span>هوية بصرية + Layouts.</span></div>
+                <div class="box"><b>Development</b><span>Front-end سريع واستجابة.</span></div>
+                <div class="box"><b>Branding</b><span>نبرة + ألوان + نظام مظهر.</span></div>
+              </div>
+
+              <button class="btn primary" type="button">احجز جلسة</button>
+            </div>
+          </div>
+        </body></html>
+      `,
+      6: `
+        <!doctype html><html lang="ar" dir="rtl"><head>
+        <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Demo 6</title>
+        <style>
+          body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;background:#07070a;color:#f2f2ff}
+          .wrap{max-width:1100px;margin:0 auto;padding:18px}
+          .top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+          .hero{border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);border-radius:20px;padding:18px}
+          h1{margin:0;font-size:32px;letter-spacing:-.6px}
+          p{margin:10px 0 0;color:rgba(242,242,255,.75);line-height:1.8;max-width:640px}
+          .grid{margin-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+          .tile{border:1px solid rgba(255,255,255,.10);background:linear-gradient(135deg, rgba(176,140,255,.16), rgba(242,196,109,.08));border-radius:16px;overflow:hidden}
+          .tile .head{height:110px;background:linear-gradient(135deg, rgba(242,196,109,.18), rgba(176,140,255,.12))}
+          .tile .body{padding:14px}
+          .tile b{display:block;margin-bottom:6px}
+          .tile span{color:rgba(242,242,255,.75);font-size:13px;line-height:1.7}
+          .btn{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f2f2ff;font-weight:900;cursor:pointer}
+          .btn.primary{background:linear-gradient(135deg, rgba(176,140,255,.40), rgba(242,196,109,.20));border-color:rgba(176,140,255,.40)}
+          @media (max-width:880px){.grid{grid-template-columns:1fr}}
+        </style></head>
+        <body>
+          <div class="wrap">
+            <div class="top">
+              <div class="hero" style="flex:1 1 auto">
+                <h1>Dark Muse Portfolio</h1>
+                <p>عرض مشاريع بستايل مظلم فاخر، مع تصميم قابل للتخصيص (Demo).</p>
+                <button class="btn primary" type="button">عرض المشاريع</button>
+              </div>
+              <div class="hero" style="max-width:360px">
+                <b style="display:block">معلومات سريعة</b>
+                <div style="color:rgba(242,242,255,.75);line-height:1.8;margin-top:8px;font-size:13px">
+                  Responsive + Theme presets + أقسام جاهزة
+                </div>
+              </div>
+            </div>
+
+            <div class="grid">
+              <div class="tile"><div class="head"></div><div class="body"><b>Project A</b><span>Landing + CTA</span></div></div>
+              <div class="tile"><div class="head" style="background:linear-gradient(135deg, rgba(176,140,255,.18), rgba(242,196,109,.10))"></div><div class="body"><b>Project B</b><span>Agency Site</span></div></div>
+            </div>
+          </div>
+        </body></html>
+      `
+    };
+
+    function setDemo(id){
+      const html = demos[id] || demos[1];
+      iframe.srcdoc = html;
+      iframe.style.height = (id === 2 || id === 5) ? "360px" : "340px";
+      location.hash = "preview";
+    }
+
+    loadDemoBtn.addEventListener('click', () => setDemo(1));
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-demo]');
+      if(!btn) return;
+      const id = btn.getAttribute('data-demo');
+      setDemo(id);
+    });
+
+    const pills = Array.from(document.querySelectorAll('.pill'));
+    let activeCat = 'all';
+    function applyFilter(){
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      document.querySelectorAll('.product').forEach(p => {
+        const cat = p.getAttribute('data-cat');
+        const title = (p.querySelector('h3')?.textContent || '').toLowerCase();
+        const showByCat = activeCat === 'all' || cat === activeCat;
+        const showByQ = !q || title.includes(q);
+        p.style.display = (showByCat && showByQ) ? '' : 'none';
+      });
+    }
+
+    pills.forEach(p => {
+      p.addEventListener('click', () => {
+        pills.forEach(x => x.setAttribute('aria-pressed', 'false'));
+        p.setAttribute('aria-pressed','true');
+        activeCat = p.getAttribute('data-cat') || 'all';
+        applyFilter();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', applyFilter);
+
+    document.querySelectorAll('.product .btn-primary').forEach((b) => {
+      b.addEventListener('click', () => {
+        // واجهة فقط: استبدلها لاحقًا بربط سلة + بوابة الدفع
+      });
+    });
+  </script>
+</body>
+</html>
